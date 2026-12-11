@@ -276,7 +276,9 @@
   }
 
   // ---------- 事務所からの過不足結果（共有されたもの） ----------
+  // v7: 画面上部の過不足が送信直後から反映されるため、この欄は表示しない（共有の記録は台帳に残る）
   async function loadResult() {
+    $("result-card").classList.add("hidden"); return;
     const key = ls.get(LS_KEY), site = currentSite();
     if (!key || !site) { renderResult(null); return; }
     try {
@@ -509,8 +511,8 @@
   function updateSendBtn() {
     const ready = !!($("site-select").value && picked.length);
     $("send-btn").disabled = !ready;
-    $("send-plain").classList.toggle("hidden", !picked.length);
-    $("plain-note").classList.toggle("hidden", !picked.length);
+    $("send-plain").classList.add("hidden");   // v7: ボタンを減らすため使わない
+    $("plain-note").classList.add("hidden");
   }
 
   async function onPick(e) {
@@ -704,12 +706,13 @@
   }
 
   // 区分が未選択のまま送ろうとしたときの確認（送信は止めない）
-  function clearConfirm() { $("send-confirm").innerHTML = ""; }
+  function clearConfirm() { $("send-confirm").innerHTML = ""; $("send-btn").classList.remove("hidden"); }
   function askConfirm(n) {
     $("send-confirm").innerHTML = '<div class="warnbox">区分が未選択の写真 ' + n + "枚は、過不足に数えられません" +
-      "<span>このまま送っても保存されます。事務所の確認後に反映されます。</span></div>" +
-      '<button class="btn" id="cf-pick" style="margin-bottom:8px">区分を選ぶ</button>' +
-      '<button class="btn sub" id="cf-go" style="margin-bottom:10px">このまま送る</button>';
+      "<span>区分なしで送っても写真は保存されます。過不足には事務所の確認後に反映されます。</span></div>" +
+      '<button class="btn" id="cf-pick" style="margin-bottom:8px">戻って区分を選ぶ</button>' +
+      '<button class="btn sub" id="cf-go" style="margin-bottom:10px">区分なしで送る</button>';
+    $("send-btn").classList.add("hidden");   // 確認中は「送信する」を隠し、押すボタンを2つにする
     $("cf-pick").onclick = () => {
       clearConfirm();
       const first = $("w-grid").querySelector(".ti.need") || $("kubun-warn");
