@@ -4,7 +4,8 @@
 //   v4: 送信前に作業を付けられるようにし、送信直後に端末内で過不足を出せるようにした
 //   v5: 足りない項目から撮る画面を追加し、過不足の表示を見やすくした
 //   v7: 送るボタンを整理し、古い「事務所からの確認結果」欄を非表示にした（共通アカウントへ移行）
-const CACHE = "kokuyurin-photo-v7";
+//   v7（アイコン更新）: アイコンを木のマークに変更。画面の版表記はv7のまま
+const CACHE = "kokuyurin-photo-v7-icon";
 const SHELL = ["./", "index.html", "app.js", "config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
